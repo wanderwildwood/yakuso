@@ -105,7 +105,8 @@ fun Doors(onDoor: (Door) -> Unit) {
                 Modifier.weight(1f).heightIn(min = 48.dp).clickable { onDoor(d) },
                 contentAlignment = Alignment.Center,
             ) {
-                TextMMD(names.getValue(d), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1)
+                TextMMD(names.getValue(d), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1,
+                    softWrap = false, modifier = Modifier.padding(horizontal = 3.dp).narrowToFit())
             }
         }
     }
