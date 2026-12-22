@@ -60,6 +60,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 13 and later asks about notifications when the first channel is made: now, not at the first ring.
+        com.wanderwildwood.yakuso.timer.Ringing.channels(this)
         if (savedInstanceState == null) take(intent)
         setContent {
             ThemeMMD(colorScheme = monochrome, typography = houseTypography) { DarkSelection {
